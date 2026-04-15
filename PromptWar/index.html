@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeRoute AI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">SafeRoute<em>AI</em></span>
+    </div>
+    <div class="tagline">Intelligent Urban Safety Routing</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Navigate <span class="accent">Safer.</span><br/>Arrive <span class="accent">Smarter.</span></h1>
+      <p class="subhead">Real-time risk analysis across multiple routes using live traffic data and explainable AI scoring.</p>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-grid">
+
+        <input type="hidden" id="apiKey" value="eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjE1YjllZDc5NTMyOTRjNzliOTBiYzljNjQ2MTE4ZDZkIiwiaCI6Im11cm11cjY0In0="/>
+
+        <div class="coord-block full-width">
+          <div class="coord-label">
+            <span class="dot dot-start"></span> Start Location
+          </div>
+          <div class="field-group">
+            <input type="text" id="startLocation" placeholder="e.g. Times Square, New York" autocomplete="off"/>
+          </div>
+        </div>
+
+        <div class="coord-block full-width">
+          <div class="coord-label">
+            <span class="dot dot-end"></span> Destination
+          </div>
+          <div class="field-group">
+            <input type="text" id="endLocation" placeholder="e.g. Central Park, New York" autocomplete="off"/>
+          </div>
+        </div>
+
+        <div class="full-width">
+          <button id="analyzeBtn" onclick="analyzeRoutes()">
+            <span class="btn-icon">⟁</span>
+            <span class="btn-text">Find Safe Route</span>
+            <span class="btn-loader" style="display:none">Analyzing…</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <div id="errorBox" class="error-box" style="display:none"></div>
+
+    <section id="results" style="display:none">
+      <div class="results-header">
+        <h2>Route Analysis</h2>
+        <div id="resultsTime" class="results-meta"></div>
+      </div>
+      <div id="routeCards" class="route-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>SafeRoute AI — Prototype · Powered by OpenRouteService</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
